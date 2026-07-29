@@ -1,0 +1,14 @@
+{
+  "n_statements": 221,
+  "n_analysis": 220,
+  "surprise_median": 8.7219,
+  "large_move_threshold_bp": 8.0,
+  "mutual_information_bits": 0.0092,
+  "permutation_p_value": 0.1296,
+  "p_large_all": 0.2682,
+  "p_large_high_surprise": 0.3182,
+  "p_large_low_surprise": 0.2182,
+  "mean_abs_move_high_bp": 5.82,
+  "mean_abs_move_low_bp": 5.19,
+  "generated_at": "2026-07-28T21:58:12"
+}

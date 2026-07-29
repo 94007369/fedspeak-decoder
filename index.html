@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An information-theoretic lens on Federal Reserve statements and market reactions.">
+  <title>FedSpeak Decoder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">F</span> FedSpeak Decoder</a>
+    <nav>
+      <a href="#decoder">Decoder</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#method">Method</a>
+    </nav>
+    <span class="course-tag">CS109 · Probability</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">INFORMATION THEORY × MONETARY POLICY</p>
+        <h1>When the Fed changes<br><em>one phrase</em>, how much<br>information moves?</h1>
+        <p class="lede">Paste a Federal Reserve statement. We measure how linguistically surprising it is relative to historical Fed language, then show the distribution of market reactions after similar statements.</p>
+        <a class="primary-link" href="#decoder">Decode a statement <span>↓</span></a>
+      </div>
+      <div class="signal-card" aria-label="Decorative information signal">
+        <div class="signal-top"><span>POLICY SIGNAL</span><span>Δ INFO</span></div>
+        <div class="signal-quote">“Inflation has <mark>eased</mark> but remains elevated.”</div>
+        <svg viewBox="0 0 560 220" role="img" aria-label="Abstract signal chart">
+          <path class="gridline" d="M0 45H560M0 100H560M0 155H560"/>
+          <path class="signal-area" d="M0 169 C50 164 72 159 112 160 S181 151 215 148 S263 132 294 139 S352 130 380 80 S419 113 450 82 S505 59 560 48 L560 220 L0 220Z"/>
+          <path class="signal-line" d="M0 169 C50 164 72 159 112 160 S181 151 215 148 S263 132 294 139 S352 130 380 80 S419 113 450 82 S505 59 560 48"/>
+          <circle cx="380" cy="80" r="6"/>
+        </svg>
+        <div class="signal-label"><span>EXPECTED LANGUAGE</span><strong>LINGUISTIC SURPRISE</strong></div>
+      </div>
+    </section>
+
+    <section class="decoder-section" id="decoder">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 · INTERACTIVE DECODER</p>
+          <h2>Read between the lines.</h2>
+        </div>
+        <p>Edit a phrase and decode again. The model updates instantly from the historical corpus.</p>
+      </div>
+
+      <div class="workbench">
+        <div class="editor-panel">
+          <div class="panel-bar">
+            <span>STATEMENT INPUT</span>
+            <div class="sample-wrap">
+              <label for="sampleSelect">LOAD HISTORICAL</label>
+              <select id="sampleSelect"><option>Loading…</option></select>
+            </div>
+          </div>
+          <textarea id="statementInput" spellcheck="true" aria-label="Federal Reserve statement"></textarea>
+          <div class="editor-footer">
+            <span id="wordCounter">0 words</span>
+            <button id="decodeBtn">Decode statement <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="result-panel" aria-live="polite">
+          <div class="metric-feature">
+            <span class="metric-label">LINGUISTIC SURPRISE</span>
+            <div class="big-score"><strong id="surpriseScore">—</strong><span>/100</span></div>
+            <div class="meter"><i id="surpriseMeter"></i></div>
+            <p id="surpriseCaption">Waiting for a statement.</p>
+          </div>
+          <div class="metric-grid">
+            <div>
+              <span class="metric-label">LEXICAL ENTROPY</span>
+              <strong id="entropyScore">—</strong>
+              <small>normalized, 0–1</small>
+            </div>
+            <div>
+              <span class="metric-label">LARGE-MOVE PROB.</span>
+              <strong id="moveProbability">—</strong>
+              <small>historical neighbors</small>
+            </div>
+            <div>
+              <span class="metric-label">TYPICAL |Δ 2Y|</span>
+              <strong id="typicalMove">—</strong>
+              <small>basis points</small>
+            </div>
+            <div>
+              <span class="metric-label">POLICY LANGUAGE</span>
+              <strong id="toneLabel">—</strong>
+              <small>lexicon signal</small>
+            </div>
+          </div>
+          <p class="result-note">Probabilities describe historical conditional frequencies—not a live trading forecast.</p>
+        </div>
+      </div>
+
+      <div class="explain-grid">
+        <article class="language-map">
+          <div class="card-title">
+            <div><span class="eyebrow">WORD-LEVEL SURPRISAL</span><h3>Where the new information lives</h3></div>
+            <div class="legend"><i></i> more surprising</div>
+          </div>
+          <div id="highlightedText" class="highlighted-text">Decode a statement to see which words are rare in the historical Fed corpus.</div>
+        </article>
+        <article class="word-ranking">
+          <div class="card-title">
+            <div><span class="eyebrow">INFORMATION CONTRIBUTORS</span><h3>Highest-surprise words</h3></div>
+          </div>
+          <div id="wordBars" class="word-bars"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="evidence">
+      <div class="section-heading light">
+        <div>
+          <p class="eyebrow">02 · HISTORICAL EVIDENCE</p>
+          <h2>Does language surprise<br>predict market surprise?</h2>
+        </div>
+        <p id="evidenceIntro">Loading the historical experiment…</p>
+      </div>
+      <div class="evidence-layout">
+        <article class="chart-card">
+          <div class="chart-head">
+            <div><span>FOMC STATEMENTS</span><strong>Surprisal vs. absolute 2-year yield move</strong></div>
+            <div class="chart-key"><i></i> each dot = one meeting</div>
+          </div>
+          <svg id="scatterPlot" viewBox="0 0 760 390" role="img" aria-label="Scatter plot of statement surprise and two-year yield moves"></svg>
+        </article>
+        <aside class="finding-card">
+          <p class="eyebrow">THE HONEST RESULT</p>
+          <div class="finding-number" id="miValue">—</div>
+          <span class="finding-unit">BITS OF MUTUAL INFORMATION</span>
+          <p id="findingText">Calculating whether high-surprise language helps distinguish large market moves.</p>
+          <div class="finding-stats">
+            <div><span>Permutation p</span><strong id="pValue">—</strong></div>
+            <div><span>Meetings</span><strong id="sampleSize">—</strong></div>
+          </div>
+        </aside>
+      </div>
+      <div class="neighbor-section">
+        <div class="card-title light">
+          <div><span class="eyebrow">CONDITIONAL EVIDENCE</span><h3>Closest historical statements</h3></div>
+          <span>Similarity is based on shared informative vocabulary.</span>
+        </div>
+        <div id="neighborRows" class="neighbor-rows"></div>
+      </div>
+    </section>
+
+    <section class="method-section" id="method">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 · THE PROBABILITY</p>
+          <h2>Three ideas, one decoder.</h2>
+        </div>
+        <p>The tool separates lexical diversity from historical surprise and never equates entropy with policy ambiguity.</p>
+      </div>
+      <div class="method-cards">
+        <article><span>01</span><h3>Entropy</h3><div class="formula">H(X) = −Σ p(x) log₂ p(x)</div><p>Measures how dispersed the vocabulary is inside a statement.</p></article>
+        <article><span>02</span><h3>Surprisal</h3><div class="formula">I(w) = −log₂ P<sub>history</sub>(w)</div><p>Measures how unexpected a word is relative to historical Fed language.</p></article>
+        <article><span>03</span><h3>Mutual information</h3><div class="formula">I(X;Y) = Σ p(x,y) log₂ p(x,y)/p(x)p(y)</div><p>Measures how much text surprise reduces uncertainty about a large market move.</p></article>
+      </div>
+      <div class="caveat">
+        <strong>Interpretation boundary</strong>
+        <p>Market reactions depend on prior expectations, the rate decision, press conferences, and concurrent news. This project studies historical association—not causation and not investment advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><span class="brand-mark">F</span><strong>FedSpeak Decoder</strong></div>
+    <p>Built for Stanford CS109 · Data: Federal Reserve & FRED</p>
+    <p>Educational probability experiment</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
