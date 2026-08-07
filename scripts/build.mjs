@@ -9,6 +9,7 @@ await Promise.all([
   cp("styles.css", "dist/styles.css"),
   cp("app.js", "dist/app.js"),
   cp("public/data/analysis.json", "dist/public/data/analysis.json"),
+  cp("public/data/analysis-data.js", "dist/public/data/analysis-data.js"),
   cp(".openai/hosting.json", "dist/.openai/hosting.json"),
 ]);
 await writeFile(

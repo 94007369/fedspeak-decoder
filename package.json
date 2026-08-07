@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "embed-data": "node scripts/embed_data.mjs",
     "build": "node scripts/build.mjs"
   }
 }

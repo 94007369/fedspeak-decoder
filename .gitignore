@@ -2,3 +2,5 @@ data/raw/
 dist/
 tmp/
 node_modules/
+output/
+~$*

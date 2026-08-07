@@ -246,6 +246,12 @@ def main() -> None:
         json.dumps(result, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    (OUT / "analysis-data.js").write_text(
+        "window.FED_DATA="
+        + json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
     (ROOT / "data" / "analysis_summary.json").write_text(
         json.dumps(result["meta"], ensure_ascii=False, indent=2),
         encoding="utf-8",

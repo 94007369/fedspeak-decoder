@@ -135,7 +135,7 @@ function renderScatter() {
 
 function initialize() {
   const m = DATA.meta;
-  $("miValue").textContent = m.mutual_information_bits.toFixed(3);
+  $("miValue").textContent = m.mutual_information_bits.toFixed(4);
   $("pValue").textContent = m.permutation_p_value.toFixed(3);
   $("sampleSize").textContent = m.n_analysis;
   const significant = m.permutation_p_value < .05;
@@ -160,10 +160,21 @@ $("sampleSelect").addEventListener("change", e => {
   decode();
 });
 
-fetch("public/data/analysis.json")
-  .then(r => { if (!r.ok) throw new Error("Data unavailable"); return r.json(); })
-  .then(data => { DATA = data; initialize(); })
-  .catch(err => {
-    $("statementInput").value = "Unable to load the historical dataset. Serve this folder through a local web server and try again.";
-    console.error(err);
-  });
+function start(data) {
+  DATA = data;
+  initialize();
+}
+
+// analysis-data.js makes the project work when index.html is opened directly
+// from disk. Under HTTP, keep JSON as a fallback for ordinary static hosting.
+if (window.FED_DATA) {
+  start(window.FED_DATA);
+} else {
+  fetch("public/data/analysis.json")
+    .then(r => { if (!r.ok) throw new Error("Data unavailable"); return r.json(); })
+    .then(start)
+    .catch(err => {
+      $("statementInput").value = "Unable to load the historical dataset. Run npm run embed-data, or serve this folder through a local web server.";
+      console.error(err);
+    });
+}
